@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use graphleak, please cite it as below."
+title: "graphleak: a leakage audit for graph fraud and anomaly detection benchmarks"
+version: 0.3.0
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/nasiruddinstudents-ctrl/graphleak"
+authors:
+  - family-names: Uddin
+    given-names: Mohammad Nasir
+    orcid: "https://orcid.org/0009-0009-0990-4616"
+    affiliation: "Westcliff University"
+keywords:
+  - graph neural networks
+  - fraud detection
+  - anomaly detection
+  - data leakage
+  - benchmarks
+  - reproducibility

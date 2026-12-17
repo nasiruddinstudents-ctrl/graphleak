@@ -1,0 +1,165 @@
+{
+ "dataset": "Elliptic++ Dataset",
+ "nodes": 203769,
+ "edges": 234355,
+ "features": 182,
+ "labelled": 46564,
+ "audited_nodes": 46564,
+ "prevalence": 0.0976,
+ "has_time": true,
+ "has_group": false,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "thresholds": {
+  "single_feature_auroc_hi": 0.85,
+  "single_feature_auroc_lo": 0.15,
+  "single_feature_tree_auprc": 0.6,
+  "unique_auprc_drop": 0.05,
+  "duplicate_auprc_gap": 0.05,
+  "entity_auprc_gap": 0.05,
+  "temporal_auprc_gap": 0.1,
+  "selection_gap": 0.02
+ },
+ "info": {
+  "source": "/Users/sauban/Desktop/My Recent Submission 2026/Elliptic SCAFDS/EllipticPP/Elliptic++ Dataset",
+  "format": "Elliptic CSVs",
+  "extra_features": true
+ },
+ "results": [
+  {
+   "check": "label_proxy",
+   "status": "OK",
+   "headline": "no single feature reproduces the label (best AUROC 0.157)",
+   "metrics": {
+    "top_single_feature_auroc": [
+     {
+      "feature": 89,
+      "name": "Local_feature_90",
+      "auroc": 0.1569
+     },
+     {
+      "feature": 52,
+      "name": "Local_feature_53",
+      "auroc": 0.1643
+     },
+     {
+      "feature": 169,
+      "name": "size",
+      "auroc": 0.1679
+     },
+     {
+      "feature": 54,
+      "name": "Local_feature_55",
+      "auroc": 0.1757
+     },
+     {
+      "feature": 4,
+      "name": "Local_feature_5",
+      "auroc": 0.1783
+     }
+    ],
+    "depth2_tree_auprc": {
+     "Local_feature_90": 0.3776,
+     "Local_feature_53": 0.3057,
+     "size": 0.5544
+    },
+    "prevalence": 0.0976,
+    "flagged_features": [],
+    "flagged_names": []
+   },
+   "note": "",
+   "seconds": 1.0
+  },
+  {
+   "check": "duplicates",
+   "status": "OK",
+   "headline": "0.1% of labelled nodes share a feature vector; random split inflates AUPRC by -0.004",
+   "metrics": {
+    "share_in_duplicate_groups": 0.0008,
+    "duplicate_groups": 11,
+    "groups_with_conflicting_labels": 0,
+    "rf_auprc_random": {
+     "mean": 0.9743,
+     "sd": 0.0046
+    },
+    "rf_auprc_duplicates_grouped": {
+     "mean": 0.978,
+     "sd": 0.0005
+    },
+    "auprc_gap": -0.0037
+   },
+   "note": "",
+   "seconds": 20.1
+  },
+  {
+   "check": "temporal",
+   "status": "FLAG",
+   "headline": "random split scores +0.200 AUPRC above train-on-past / test-on-future",
+   "metrics": {
+    "rf_auprc_random": {
+     "mean": 0.9743,
+     "sd": 0.0046
+    },
+    "rf_auprc_temporal": {
+     "mean": 0.7743,
+     "sd": 0.0023
+    },
+    "auprc_gap": 0.2,
+    "temporal_test_prevalence": 0.0784,
+    "random_test_prevalence": 0.0976
+   },
+   "note": "The gap mixes leakage (future information in training) with genuine drift. Either way, a random split overstates performance on future cases. Compare prevalences: AUPRC moves with them.",
+   "seconds": 11.2
+  },
+  {
+   "check": "entity_overlap",
+   "status": "SKIPPED",
+   "headline": "no entity attribute given (--group)",
+   "metrics": {},
+   "note": "",
+   "seconds": 0.0
+  },
+  {
+   "check": "test_selection",
+   "status": "OK",
+   "headline": "choosing on the test set would add +0.000 AUPRC and +0.001 macro-F1",
+   "metrics": {
+    "auprc_gain_from_choosing_model_on_test": {
+     "mean": 0.0002,
+     "sd": 0.0003
+    },
+    "macro_f1_gain_from_choosing_threshold_on_test": {
+     "mean": 0.0015,
+     "sd": 0.0008
+    },
+    "grid_size": 6
+   },
+   "note": "This measures how much a paper could gain by picking hyperparameters, epochs or thresholds on test data. It does not show that any paper did; check each method's code.",
+   "seconds": 16.4
+  },
+  {
+   "check": "graph_value",
+   "status": "INFO",
+   "headline": "neighbour features add +0.018 AUPRC as released",
+   "metrics": {
+    "split": "temporal",
+    "as released": {
+     "rf_auprc": {
+      "mean": 0.7743,
+      "sd": 0.0023
+     },
+     "rf_graph_auprc": {
+      "mean": 0.7926,
+      "sd": 0.0049
+     },
+     "graph_advantage": 0.0183
+    }
+   },
+   "note": "RF-Graph = random forest on own features plus the mean of neighbours' features (all nodes, as in GADBench). A diagnostic, not a leak test: it shows whether conclusions about graph structure change once leaks are removed.",
+   "seconds": 3.2
+  }
+ ]
+}

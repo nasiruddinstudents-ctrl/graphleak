@@ -1,0 +1,68 @@
+{
+ "dataset": "Elliptic++ Dataset",
+ "nodes": 203769,
+ "edges": 234355,
+ "features": 165,
+ "labelled": 46564,
+ "audited_nodes": 46564,
+ "prevalence": 0.0976,
+ "has_time": true,
+ "has_group": false,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "thresholds": {
+  "single_feature_auroc_hi": 0.85,
+  "single_feature_auroc_lo": 0.15,
+  "single_feature_tree_auprc": 0.6,
+  "unique_auprc_drop": 0.05,
+  "duplicate_auprc_gap": 0.05,
+  "entity_auprc_gap": 0.05,
+  "temporal_auprc_gap": 0.1,
+  "selection_gap": 0.02
+ },
+ "info": {
+  "source": "/Users/sauban/Desktop/My Recent Submission 2026/Elliptic SCAFDS/EllipticPP/Elliptic++ Dataset",
+  "format": "Elliptic CSVs",
+  "extra_features": false
+ },
+ "results": [
+  {
+   "check": "graph_value",
+   "status": "INFO",
+   "headline": "neighbour features add -0.001 (random split), +0.014 (temporal split) AUPRC",
+   "metrics": {
+    "random": {
+     "as released": {
+      "rf_auprc": {
+       "mean": 0.9735,
+       "sd": 0.0049
+      },
+      "rf_graph_auprc": {
+       "mean": 0.9722,
+       "sd": 0.0052
+      },
+      "graph_advantage": -0.0013
+     }
+    },
+    "temporal": {
+     "as released": {
+      "rf_auprc": {
+       "mean": 0.7803,
+       "sd": 0.0009
+      },
+      "rf_graph_auprc": {
+       "mean": 0.794,
+       "sd": 0.0035
+      },
+      "graph_advantage": 0.0137
+     }
+    }
+   },
+   "note": "RF-Graph = random forest on own features plus the mean of neighbours' features (all nodes, as in GADBench). A diagnostic, not a leak test: it shows whether conclusions about graph structure change once leaks are removed or the split is made realistic.",
+   "seconds": 14.9
+  }
+ ]
+}

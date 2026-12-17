@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graphleak"
+version = "0.3.0"
+description = "Leakage audit for node-level graph fraud and anomaly detection benchmarks"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Mohammad Nasir Uddin"}]
+dependencies = ["numpy", "scipy", "scikit-learn", "pandas"]
+
+[project.scripts]
+graphleak = "graphleak.cli:main"
+
+[tool.setuptools]
+packages = ["graphleak"]

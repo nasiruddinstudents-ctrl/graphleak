@@ -1,0 +1,197 @@
+{
+ "dataset": "Amazon.mat",
+ "nodes": 11944,
+ "edges": 8796784,
+ "features": 25,
+ "labelled": 8639,
+ "audited_nodes": 8639,
+ "prevalence": 0.095,
+ "has_time": false,
+ "has_group": false,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "thresholds": {
+  "single_feature_auroc_hi": 0.85,
+  "single_feature_auroc_lo": 0.15,
+  "single_feature_tree_auprc": 0.6,
+  "unique_auprc_drop": 0.05,
+  "duplicate_auprc_gap": 0.05,
+  "entity_auprc_gap": 0.05,
+  "temporal_auprc_gap": 0.1,
+  "selection_gap": 0.02
+ },
+ "info": {
+  "source": "/home/claude/fraud_data/Amazon.mat",
+  "format": "CARE-GNN .mat",
+  "relation": "homo",
+  "note": "rows 0-3304 are unlabelled users (stored as 0); treated as unlabelled, as in CARE-GNN, DGL, BWGNN, GADBench"
+ },
+ "results": [
+  {
+   "check": "label_proxy",
+   "status": "FLAG",
+   "headline": "4 feature(s) nearly reproduce the label (f13, f15, f18, f19); removing them costs a random forest 0.430 AUPRC. Unique information sits in f19; f13, f15, f18 are strong but replaceable",
+   "metrics": {
+    "top_single_feature_auroc": [
+     {
+      "feature": 19,
+      "name": "f19",
+      "auroc": 0.8826
+     },
+     {
+      "feature": 18,
+      "name": "f18",
+      "auroc": 0.13
+     },
+     {
+      "feature": 15,
+      "name": "f15",
+      "auroc": 0.1338
+     },
+     {
+      "feature": 13,
+      "name": "f13",
+      "auroc": 0.148
+     },
+     {
+      "feature": 16,
+      "name": "f16",
+      "auroc": 0.1622
+     }
+    ],
+    "depth2_tree_auprc": {
+     "f19": 0.7905,
+     "f18": 0.4268,
+     "f15": 0.4204
+    },
+    "prevalence": 0.095,
+    "flagged_features": [
+     13,
+     15,
+     18,
+     19
+    ],
+    "flagged_names": [
+     "f13",
+     "f15",
+     "f18",
+     "f19"
+    ],
+    "rf_auprc_all_features": {
+     "mean": 0.9102,
+     "sd": 0.0146
+    },
+    "rf_auprc_without_flagged": {
+     "mean": 0.4801,
+     "sd": 0.0072
+    },
+    "auprc_drop_without_flagged": 0.4302,
+    "auprc_drop_removing_each_alone": {
+     "f13": 0.0007,
+     "f15": 0.0024,
+     "f18": 0.0007,
+     "f19": 0.4241
+    },
+    "unique_features": [
+     19
+    ],
+    "unique_names": [
+     "f19"
+    ]
+   },
+   "note": "A flag is a candidate, not proof. Check how each flagged feature was built: if it is computed from the same source as the label (or after the label event), it is a leak; if it is a genuine pre-label signal, it is not.",
+   "seconds": 18.1
+  },
+  {
+   "check": "duplicates",
+   "status": "OK",
+   "headline": "6.4% of labelled nodes share a feature vector; random split inflates AUPRC by +0.012",
+   "metrics": {
+    "share_in_duplicate_groups": 0.0638,
+    "duplicate_groups": 258,
+    "groups_with_conflicting_labels": 0,
+    "rf_auprc_random": {
+     "mean": 0.9102,
+     "sd": 0.0146
+    },
+    "rf_auprc_duplicates_grouped": {
+     "mean": 0.8981,
+     "sd": 0.0112
+    },
+    "auprc_gap": 0.0121
+   },
+   "note": "",
+   "seconds": 6.8
+  },
+  {
+   "check": "temporal",
+   "status": "SKIPPED",
+   "headline": "no time attribute given (--time)",
+   "metrics": {},
+   "note": "",
+   "seconds": 0.0
+  },
+  {
+   "check": "entity_overlap",
+   "status": "SKIPPED",
+   "headline": "no entity attribute given (--group)",
+   "metrics": {},
+   "note": "",
+   "seconds": 0.0
+  },
+  {
+   "check": "test_selection",
+   "status": "OK",
+   "headline": "choosing on the test set would add +0.003 AUPRC and +0.001 macro-F1",
+   "metrics": {
+    "auprc_gain_from_choosing_model_on_test": {
+     "mean": 0.0032,
+     "sd": 0.0053
+    },
+    "macro_f1_gain_from_choosing_threshold_on_test": {
+     "mean": 0.001,
+     "sd": 0.0006
+    },
+    "grid_size": 6
+   },
+   "note": "This measures how much a paper could gain by picking hyperparameters, epochs or thresholds on test data. It does not show that any paper did; check each method's code.",
+   "seconds": 8.8
+  },
+  {
+   "check": "graph_value",
+   "status": "INFO",
+   "headline": "neighbour features add +0.001 (random split; +0.124 with flagged unique features removed) AUPRC",
+   "metrics": {
+    "random": {
+     "as released": {
+      "rf_auprc": {
+       "mean": 0.9102,
+       "sd": 0.0146
+      },
+      "rf_graph_auprc": {
+       "mean": 0.9108,
+       "sd": 0.0107
+      },
+      "graph_advantage": 0.0006
+     },
+     "flagged unique features removed": {
+      "rf_auprc": {
+       "mean": 0.4861,
+       "sd": 0.0097
+      },
+      "rf_graph_auprc": {
+       "mean": 0.61,
+       "sd": 0.0208
+      },
+      "graph_advantage": 0.1238
+     }
+    }
+   },
+   "note": "RF-Graph = random forest on own features plus the mean of neighbours' features (all nodes, as in GADBench). A diagnostic, not a leak test: it shows whether conclusions about graph structure change once leaks are removed or the split is made realistic.",
+   "seconds": 10.3
+  }
+ ]
+}

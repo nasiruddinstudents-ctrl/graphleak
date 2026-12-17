@@ -1,0 +1,145 @@
+{
+ "dataset": "YelpChi.mat",
+ "nodes": 45954,
+ "edges": 7693958,
+ "features": 32,
+ "labelled": 45954,
+ "audited_nodes": 45954,
+ "prevalence": 0.1453,
+ "has_time": false,
+ "has_group": false,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "thresholds": {
+  "single_feature_auroc_hi": 0.85,
+  "single_feature_auroc_lo": 0.15,
+  "single_feature_tree_auprc": 0.6,
+  "unique_auprc_drop": 0.05,
+  "duplicate_auprc_gap": 0.05,
+  "entity_auprc_gap": 0.05,
+  "temporal_auprc_gap": 0.1,
+  "selection_gap": 0.02
+ },
+ "info": {
+  "source": "/home/claude/fraud_data/YelpChi.mat",
+  "format": "CARE-GNN .mat",
+  "relation": "homo"
+ },
+ "results": [
+  {
+   "check": "label_proxy",
+   "status": "OK",
+   "headline": "no single feature reproduces the label (best AUROC 0.336)",
+   "metrics": {
+    "top_single_feature_auroc": [
+     {
+      "feature": 5,
+      "name": "f5",
+      "auroc": 0.3359
+     },
+     {
+      "feature": 8,
+      "name": "f8",
+      "auroc": 0.3995
+     },
+     {
+      "feature": 21,
+      "name": "f21",
+      "auroc": 0.597
+     },
+     {
+      "feature": 20,
+      "name": "f20",
+      "auroc": 0.5941
+     },
+     {
+      "feature": 2,
+      "name": "f2",
+      "auroc": 0.4116
+     }
+    ],
+    "depth2_tree_auprc": {
+     "f5": 0.2203,
+     "f8": 0.192,
+     "f21": 0.2113
+    },
+    "prevalence": 0.1453,
+    "flagged_features": [],
+    "flagged_names": []
+   },
+   "note": "",
+   "seconds": 0.4
+  },
+  {
+   "check": "duplicates",
+   "status": "OK",
+   "headline": "no duplicate feature vectors among labelled nodes",
+   "metrics": {
+    "share_in_duplicate_groups": 0.0,
+    "duplicate_groups": 0,
+    "groups_with_conflicting_labels": 0
+   },
+   "note": "",
+   "seconds": 0.1
+  },
+  {
+   "check": "temporal",
+   "status": "SKIPPED",
+   "headline": "no time attribute given (--time)",
+   "metrics": {},
+   "note": "",
+   "seconds": 0.0
+  },
+  {
+   "check": "entity_overlap",
+   "status": "SKIPPED",
+   "headline": "no entity attribute given (--group)",
+   "metrics": {},
+   "note": "",
+   "seconds": 0.0
+  },
+  {
+   "check": "test_selection",
+   "status": "OK",
+   "headline": "choosing on the test set would add +0.000 AUPRC and +0.002 macro-F1",
+   "metrics": {
+    "auprc_gain_from_choosing_model_on_test": {
+     "mean": 0.0,
+     "sd": 0.0
+    },
+    "macro_f1_gain_from_choosing_threshold_on_test": {
+     "mean": 0.0021,
+     "sd": 0.0018
+    },
+    "grid_size": 6
+   },
+   "note": "This measures how much a paper could gain by picking hyperparameters, epochs or thresholds on test data. It does not show that any paper did; check each method's code.",
+   "seconds": 62.6
+  },
+  {
+   "check": "graph_value",
+   "status": "INFO",
+   "headline": "neighbour features add +0.015 (random split) AUPRC",
+   "metrics": {
+    "random": {
+     "as released": {
+      "rf_auprc": {
+       "mean": 0.7145,
+       "sd": 0.004
+      },
+      "rf_graph_auprc": {
+       "mean": 0.7299,
+       "sd": 0.0026
+      },
+      "graph_advantage": 0.0154
+     }
+    }
+   },
+   "note": "RF-Graph = random forest on own features plus the mean of neighbours' features (all nodes, as in GADBench). A diagnostic, not a leak test: it shows whether conclusions about graph structure change once leaks are removed or the split is made realistic.",
+   "seconds": 53.5
+  }
+ ]
+}
