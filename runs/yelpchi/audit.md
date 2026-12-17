@@ -1,6 +1,6 @@
 # Leakage audit: YelpChi.mat
 
-45,954 nodes, 7,693,958 edges, 32 features, 45,954 labelled (prevalence 14.53%); audited 45,954 labelled nodes over seeds [0, 1, 2].
+45,954 nodes, 7,693,958 edges, 32 features, 45,954 labelled (prevalence 14.53%); audited 45,954 labelled nodes over seeds [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].
 
 | Check | Status | Result |
 |---|---|---|
@@ -8,8 +8,8 @@
 | 2. Duplicate nodes | **OK** | no duplicate feature vectors among labelled nodes |
 | 3. Temporal split | **SKIPPED** | no time attribute given (--time) |
 | 4. Entity overlap | **SKIPPED** | no entity attribute given (--group) |
-| 5. Selection on the test set | **OK** | choosing on the test set would add +0.000 AUPRC and +0.002 macro-F1 |
-| 6. Graph value (diagnostic) | **INFO** | neighbour features add +0.015 (random split) AUPRC |
+| 5. Selection on the test set | **OK** | choosing on the test set would add +0.000 AUPRC and +0.001 macro-F1 |
+| 6. Graph value (diagnostic) | **INFO** | neighbour features add +0.014 [+0.011, +0.017] (random split) AUPRC (95% CI over splits) |
 
 ## Details
 
@@ -82,7 +82,7 @@ no entity attribute given (--group).
 ```
 
 ### 5. Selection on the test set: OK
-choosing on the test set would add +0.000 AUPRC and +0.002 macro-F1.
+choosing on the test set would add +0.000 AUPRC and +0.001 macro-F1.
 
 *This measures how much a paper could gain by picking hyperparameters, epochs or thresholds on test data. It does not show that any paper did; check each method's code.*
 
@@ -90,34 +90,232 @@ choosing on the test set would add +0.000 AUPRC and +0.002 macro-F1.
 {
  "auprc_gain_from_choosing_model_on_test": {
   "mean": 0.0,
-  "sd": 0.0
+  "sd": 0.0,
+  "ci95": [
+   0.0,
+   0.0
+  ],
+  "n": 10,
+  "values": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
  },
  "macro_f1_gain_from_choosing_threshold_on_test": {
-  "mean": 0.0021,
-  "sd": 0.0018
+  "mean": 0.0011,
+  "sd": 0.0016,
+  "ci95": [
+   -0.0,
+   0.0023
+  ],
+  "n": 10,
+  "values": [
+   0.0035,
+   0.0028,
+   0.0,
+   0.0,
+   0.0039,
+   0.0,
+   0.0,
+   0.001,
+   0.0,
+   0.0
+  ]
  },
  "grid_size": 6
 }
 ```
 
 ### 6. Graph value (diagnostic): INFO
-neighbour features add +0.015 (random split) AUPRC.
+neighbour features add +0.014 [+0.011, +0.017] (random split) AUPRC (95% CI over splits).
 
-*RF-Graph = random forest on own features plus the mean of neighbours' features (all nodes, as in GADBench). A diagnostic, not a leak test: it shows whether conclusions about graph structure change once leaks are removed or the split is made realistic.*
+*All variants use the same labelled nodes, the same splits and the same random-forest settings; only the information given changes. Neighbour means and topology are computed over the whole graph (transductive: test nodes' features and edges are visible, their labels are not), as in GADBench. With --gnn, a 2-layer GraphSAGE-style GNN is compared with an identical MLP. A diagnostic, not a leak test.*
 
 ```json
 {
  "random": {
   "as released": {
+   "own_features": {
+    "mean": 0.7205,
+    "sd": 0.0081,
+    "ci95": [
+     0.7147,
+     0.7263
+    ],
+    "n": 10,
+    "values": [
+     0.7168,
+     0.7169,
+     0.71,
+     0.7067,
+     0.7191,
+     0.7317,
+     0.7278,
+     0.7267,
+     0.7248,
+     0.7246
+    ]
+   },
+   "neighbour_features_only": {
+    "mean": 0.2694,
+    "sd": 0.005,
+    "ci95": [
+     0.2659,
+     0.273
+    ],
+    "n": 10,
+    "values": [
+     0.274,
+     0.2708,
+     0.2712,
+     0.2619,
+     0.2677,
+     0.2612,
+     0.2772,
+     0.2709,
+     0.2675,
+     0.2719
+    ]
+   },
+   "own_plus_neighbour": {
+    "mean": 0.7345,
+    "sd": 0.0069,
+    "ci95": [
+     0.7295,
+     0.7395
+    ],
+    "n": 10,
+    "values": [
+     0.7309,
+     0.7318,
+     0.727,
+     0.7252,
+     0.7315,
+     0.7424,
+     0.7478,
+     0.7389,
+     0.7334,
+     0.7363
+    ]
+   },
+   "own_plus_neighbour_plus_topology": {
+    "mean": 0.7436,
+    "sd": 0.0074,
+    "ci95": [
+     0.7383,
+     0.7489
+    ],
+    "n": 10,
+    "values": [
+     0.7427,
+     0.7464,
+     0.7324,
+     0.7332,
+     0.7421,
+     0.7523,
+     0.7552,
+     0.7476,
+     0.7385,
+     0.7457
+    ]
+   },
+   "topology_only": {
+    "mean": 0.2497,
+    "sd": 0.0036,
+    "ci95": [
+     0.2471,
+     0.2523
+    ],
+    "n": 10,
+    "values": [
+     0.2579,
+     0.2508,
+     0.2514,
+     0.2454,
+     0.2501,
+     0.2457,
+     0.2501,
+     0.2472,
+     0.2473,
+     0.251
+    ]
+   },
+   "graph_advantage": 0.014,
+   "graph_advantage_paired": {
+    "mean": 0.014,
+    "sd": 0.0036,
+    "ci95": [
+     0.0114,
+     0.0166
+    ],
+    "n": 10,
+    "values": [
+     0.0141,
+     0.0149,
+     0.017,
+     0.0185,
+     0.0124,
+     0.0107,
+     0.02,
+     0.0122,
+     0.0085,
+     0.0116
+    ]
+   },
+   "split_sizes": {
+    "test_nodes": 18381,
+    "test_positives": 2670
+   },
    "rf_auprc": {
-    "mean": 0.7145,
-    "sd": 0.004
+    "mean": 0.7205,
+    "sd": 0.0081,
+    "ci95": [
+     0.7147,
+     0.7263
+    ],
+    "n": 10,
+    "values": [
+     0.7168,
+     0.7169,
+     0.71,
+     0.7067,
+     0.7191,
+     0.7317,
+     0.7278,
+     0.7267,
+     0.7248,
+     0.7246
+    ]
    },
    "rf_graph_auprc": {
-    "mean": 0.7299,
-    "sd": 0.0026
-   },
-   "graph_advantage": 0.0154
+    "mean": 0.7345,
+    "sd": 0.0069,
+    "ci95": [
+     0.7295,
+     0.7395
+    ],
+    "n": 10,
+    "values": [
+     0.7309,
+     0.7318,
+     0.727,
+     0.7252,
+     0.7315,
+     0.7424,
+     0.7478,
+     0.7389,
+     0.7334,
+     0.7363
+    ]
+   }
   }
  }
 }

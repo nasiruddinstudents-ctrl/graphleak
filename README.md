@@ -43,12 +43,17 @@ Labels: `1` for fraud or anomaly, `0` for normal, `-1` for unlabelled.
 ## Method
 
 - **Splits:** stratified 40/20/40 over labelled nodes. The scaler is fitted on training nodes only.
-- **Models:** a random forest with 100 trees, run over 3 seeds by default.
+- **Models:** a random forest with 100 trees, over 10 repeated random splits by default; results give mean, SD, 95% interval and per-split values, and gaps are paired over the same splits.
 - **Metric:** AUPRC, because fraud labels are rare.
 - **Neighbour features:** the mean of each node's neighbours' features over the whole graph, as in GADBench.
 - **GNN option (`--gnn`):** a 2-layer GraphSAGE-style network compared with an MLP of the same width, training and early stopping, so the difference isolates message passing. Full-batch; slow on graphs with millions of edges on a CPU.
 - **Amazon:** rows 0-3304 of the CARE-GNN release are unlabelled users stored as 0; they are treated as unlabelled, as in CARE-GNN, DGL, BWGNN and GADBench.
 - **Large graphs:** checked on a stratified sample of at most 200,000 labelled nodes (`--max-nodes`).
+
+## Validation studies
+
+- `benchmarks/simulation.py`: detection and false-positive rates for each check across graph sizes, fraud rates and effect strengths.
+- `benchmarks/elliptic_windows.py`: separates optimistic random-split evaluation from drift on Elliptic.
 
 ## Tests
 

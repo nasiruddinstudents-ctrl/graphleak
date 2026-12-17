@@ -1,20 +1,16 @@
 # Leakage audit: Amazon.mat
 
-11,944 nodes, 8,796,784 edges, 25 features, 8,639 labelled (prevalence 9.50%); audited 8,639 labelled nodes over seeds [0, 1, 2].
+11,944 nodes, 8,796,784 edges, 25 features, 8,639 labelled (prevalence 9.50%); audited 8,639 labelled nodes over seeds [0, 1, 2, 3, 4].
 
 | Check | Status | Result |
 |---|---|---|
-| 1. Label-proxy feature | **FLAG** | 4 feature(s) nearly reproduce the label (f13, f15, f18, f19); removing them costs a random forest 0.430 AUPRC. Unique information sits in f19; f13, f15, f18 are strong but replaceable |
-| 2. Duplicate nodes | **OK** | 6.4% of labelled nodes share a feature vector; random split inflates AUPRC by +0.012 |
-| 3. Temporal split | **SKIPPED** | no time attribute given (--time) |
-| 4. Entity overlap | **SKIPPED** | no entity attribute given (--group) |
-| 5. Selection on the test set | **OK** | choosing on the test set would add +0.003 AUPRC and +0.001 macro-F1 |
-| 6. Graph value (diagnostic) | **INFO** | neighbour features add +0.001 (random split; +0.124 with flagged unique features removed) [GNN vs MLP: +0.003 -> +0.072] AUPRC |
+| 1. Label-proxy feature | **FLAG** | 4 feature(s) nearly reproduce the label (f13, f15, f18, f19); removing them costs a random forest 0.439 AUPRC. Unique information sits in f19; f13, f15, f18 are strong but replaceable |
+| 6. Graph value (diagnostic) | **INFO** | neighbour features add +0.002 [-0.003, +0.006] (random split; +0.138 [+0.110, +0.166] with flagged unique features removed) [GNN vs MLP: +0.004 -> +0.093] AUPRC (95% CI over splits) |
 
 ## Details
 
 ### 1. Label-proxy feature: FLAG
-4 feature(s) nearly reproduce the label (f13, f15, f18, f19); removing them costs a random forest 0.430 AUPRC. Unique information sits in f19; f13, f15, f18 are strong but replaceable.
+4 feature(s) nearly reproduce the label (f13, f15, f18, f19); removing them costs a random forest 0.439 AUPRC. Unique information sits in f19; f13, f15, f18 are strong but replaceable.
 
 *A flag is a candidate, not proof. Check how each flagged feature was built: if it is computed from the same source as the label (or after the label event), it is a leak; if it is a genuine pre-label signal, it is not.*
 
@@ -66,19 +62,59 @@
   "f19"
  ],
  "rf_auprc_all_features": {
-  "mean": 0.9102,
-  "sd": 0.0146
+  "mean": 0.9079,
+  "sd": 0.0114,
+  "ci95": [
+   0.8938,
+   0.9221
+  ],
+  "n": 5,
+  "values": [
+   0.9226,
+   0.8942,
+   0.9139,
+   0.8992,
+   0.9097
+  ]
  },
  "rf_auprc_without_flagged": {
-  "mean": 0.4801,
-  "sd": 0.0072
+  "mean": 0.4692,
+  "sd": 0.016,
+  "ci95": [
+   0.4493,
+   0.489
+  ],
+  "n": 5,
+  "values": [
+   0.4854,
+   0.4719,
+   0.4829,
+   0.4492,
+   0.4564
+  ]
  },
- "auprc_drop_without_flagged": 0.4302,
+ "auprc_drop_without_flagged": 0.4388,
+ "auprc_drop_without_flagged_paired": {
+  "mean": 0.4388,
+  "sd": 0.013,
+  "ci95": [
+   0.4227,
+   0.4549
+  ],
+  "n": 5,
+  "values": [
+   0.4372,
+   0.4223,
+   0.431,
+   0.4501,
+   0.4533
+  ]
+ },
  "auprc_drop_removing_each_alone": {
   "f13": 0.0007,
-  "f15": 0.0024,
-  "f18": 0.0007,
-  "f19": 0.4241
+  "f15": 0.0027,
+  "f18": 0.0017,
+  "f19": 0.4356
  },
  "unique_features": [
   19
@@ -89,106 +125,381 @@
 }
 ```
 
-### 2. Duplicate nodes: OK
-6.4% of labelled nodes share a feature vector; random split inflates AUPRC by +0.012.
-
-```json
-{
- "share_in_duplicate_groups": 0.0638,
- "duplicate_groups": 258,
- "groups_with_conflicting_labels": 0,
- "rf_auprc_random": {
-  "mean": 0.9102,
-  "sd": 0.0146
- },
- "rf_auprc_duplicates_grouped": {
-  "mean": 0.8981,
-  "sd": 0.0112
- },
- "auprc_gap": 0.0121
-}
-```
-
-### 3. Temporal split: SKIPPED
-no time attribute given (--time).
-
-```json
-{}
-```
-
-### 4. Entity overlap: SKIPPED
-no entity attribute given (--group).
-
-```json
-{}
-```
-
-### 5. Selection on the test set: OK
-choosing on the test set would add +0.003 AUPRC and +0.001 macro-F1.
-
-*This measures how much a paper could gain by picking hyperparameters, epochs or thresholds on test data. It does not show that any paper did; check each method's code.*
-
-```json
-{
- "auprc_gain_from_choosing_model_on_test": {
-  "mean": 0.0032,
-  "sd": 0.0053
- },
- "macro_f1_gain_from_choosing_threshold_on_test": {
-  "mean": 0.001,
-  "sd": 0.0006
- },
- "grid_size": 6
-}
-```
-
 ### 6. Graph value (diagnostic): INFO
-neighbour features add +0.001 (random split; +0.124 with flagged unique features removed) [GNN vs MLP: +0.003 -> +0.072] AUPRC.
+neighbour features add +0.002 [-0.003, +0.006] (random split; +0.138 [+0.110, +0.166] with flagged unique features removed) [GNN vs MLP: +0.004 -> +0.093] AUPRC (95% CI over splits).
 
-*RF-Graph = random forest on own features plus the mean of neighbours' features (all nodes, as in GADBench). With --gnn, a 2-layer GraphSAGE-style GNN is compared with an identical MLP (same width, training and early stopping). A diagnostic, not a leak test: it shows whether conclusions about graph structure change once leaks are removed or the split is made realistic.*
+*All variants use the same labelled nodes, the same splits and the same random-forest settings; only the information given changes. Neighbour means and topology are computed over the whole graph (transductive: test nodes' features and edges are visible, their labels are not), as in GADBench. With --gnn, a 2-layer GraphSAGE-style GNN is compared with an identical MLP. A diagnostic, not a leak test.*
 
 ```json
 {
  "random": {
   "as released": {
+   "own_features": {
+    "mean": 0.9079,
+    "sd": 0.0114,
+    "ci95": [
+     0.8938,
+     0.9221
+    ],
+    "n": 5,
+    "values": [
+     0.9226,
+     0.8942,
+     0.9139,
+     0.8992,
+     0.9097
+    ]
+   },
+   "neighbour_features_only": {
+    "mean": 0.5722,
+    "sd": 0.0231,
+    "ci95": [
+     0.5435,
+     0.6009
+    ],
+    "n": 5,
+    "values": [
+     0.5999,
+     0.56,
+     0.5415,
+     0.5706,
+     0.5888
+    ]
+   },
+   "own_plus_neighbour": {
+    "mean": 0.9094,
+    "sd": 0.0087,
+    "ci95": [
+     0.8986,
+     0.9202
+    ],
+    "n": 5,
+    "values": [
+     0.9176,
+     0.8985,
+     0.9164,
+     0.9018,
+     0.9126
+    ]
+   },
+   "own_plus_neighbour_plus_topology": {
+    "mean": 0.9081,
+    "sd": 0.0079,
+    "ci95": [
+     0.8983,
+     0.9179
+    ],
+    "n": 5,
+    "values": [
+     0.9172,
+     0.9005,
+     0.9162,
+     0.9029,
+     0.904
+    ]
+   },
+   "topology_only": {
+    "mean": 0.3744,
+    "sd": 0.0171,
+    "ci95": [
+     0.3531,
+     0.3956
+    ],
+    "n": 5,
+    "values": [
+     0.3977,
+     0.3642,
+     0.3614,
+     0.3609,
+     0.3875
+    ]
+   },
+   "graph_advantage": 0.0015,
+   "graph_advantage_paired": {
+    "mean": 0.0015,
+    "sd": 0.0037,
+    "ci95": [
+     -0.0031,
+     0.0061
+    ],
+    "n": 5,
+    "values": [
+     -0.005,
+     0.0043,
+     0.0025,
+     0.0026,
+     0.0029
+    ]
+   },
+   "split_sizes": {
+    "test_nodes": 3455,
+    "test_positives": 328
+   },
    "rf_auprc": {
-    "mean": 0.9102,
-    "sd": 0.0146
+    "mean": 0.9079,
+    "sd": 0.0114,
+    "ci95": [
+     0.8938,
+     0.9221
+    ],
+    "n": 5,
+    "values": [
+     0.9226,
+     0.8942,
+     0.9139,
+     0.8992,
+     0.9097
+    ]
    },
    "rf_graph_auprc": {
-    "mean": 0.9108,
-    "sd": 0.0107
+    "mean": 0.9094,
+    "sd": 0.0087,
+    "ci95": [
+     0.8986,
+     0.9202
+    ],
+    "n": 5,
+    "values": [
+     0.9176,
+     0.8985,
+     0.9164,
+     0.9018,
+     0.9126
+    ]
    },
-   "graph_advantage": 0.0006,
    "gnn_auprc": {
-    "mean": 0.901,
-    "sd": 0.0059
+    "mean": 0.9065,
+    "sd": 0.0087,
+    "ci95": [
+     0.8957,
+     0.9173
+    ],
+    "n": 5,
+    "values": [
+     0.9079,
+     0.8973,
+     0.8979,
+     0.9131,
+     0.9164
+    ]
    },
    "mlp_auprc": {
-    "mean": 0.8985,
-    "sd": 0.0137
+    "mean": 0.9021,
+    "sd": 0.0108,
+    "ci95": [
+     0.8886,
+     0.9155
+    ],
+    "n": 5,
+    "values": [
+     0.9138,
+     0.8873,
+     0.8945,
+     0.9073,
+     0.9074
+    ]
    },
-   "gnn_advantage": 0.0025
+   "gnn_advantage": 0.0045,
+   "gnn_advantage_paired": {
+    "mean": 0.0045,
+    "sd": 0.0064,
+    "ci95": [
+     -0.0034,
+     0.0123
+    ],
+    "n": 5,
+    "values": [
+     -0.0059,
+     0.01,
+     0.0034,
+     0.0058,
+     0.0089
+    ]
+   }
   },
   "flagged unique features removed": {
+   "own_features": {
+    "mean": 0.4723,
+    "sd": 0.0202,
+    "ci95": [
+     0.4473,
+     0.4973
+    ],
+    "n": 5,
+    "values": [
+     0.4958,
+     0.4764,
+     0.4862,
+     0.4503,
+     0.4528
+    ]
+   },
+   "neighbour_features_only": {
+    "mean": 0.5322,
+    "sd": 0.0197,
+    "ci95": [
+     0.5077,
+     0.5566
+    ],
+    "n": 5,
+    "values": [
+     0.5492,
+     0.5229,
+     0.5026,
+     0.5371,
+     0.549
+    ]
+   },
+   "own_plus_neighbour": {
+    "mean": 0.6104,
+    "sd": 0.0147,
+    "ci95": [
+     0.5922,
+     0.6287
+    ],
+    "n": 5,
+    "values": [
+     0.6326,
+     0.6054,
+     0.5919,
+     0.6115,
+     0.6106
+    ]
+   },
+   "own_plus_neighbour_plus_topology": {
+    "mean": 0.6112,
+    "sd": 0.015,
+    "ci95": [
+     0.5925,
+     0.6298
+    ],
+    "n": 5,
+    "values": [
+     0.6276,
+     0.6077,
+     0.59,
+     0.607,
+     0.6235
+    ]
+   },
+   "topology_only": {
+    "mean": 0.3744,
+    "sd": 0.0171,
+    "ci95": [
+     0.3531,
+     0.3956
+    ],
+    "n": 5,
+    "values": [
+     0.3977,
+     0.3642,
+     0.3614,
+     0.3609,
+     0.3875
+    ]
+   },
+   "graph_advantage": 0.1381,
+   "graph_advantage_paired": {
+    "mean": 0.1381,
+    "sd": 0.0227,
+    "ci95": [
+     0.11,
+     0.1662
+    ],
+    "n": 5,
+    "values": [
+     0.1368,
+     0.129,
+     0.1057,
+     0.1612,
+     0.1577
+    ]
+   },
+   "split_sizes": {
+    "test_nodes": 3455,
+    "test_positives": 328
+   },
    "rf_auprc": {
-    "mean": 0.4861,
-    "sd": 0.0097
+    "mean": 0.4723,
+    "sd": 0.0202,
+    "ci95": [
+     0.4473,
+     0.4973
+    ],
+    "n": 5,
+    "values": [
+     0.4958,
+     0.4764,
+     0.4862,
+     0.4503,
+     0.4528
+    ]
    },
    "rf_graph_auprc": {
-    "mean": 0.61,
-    "sd": 0.0208
+    "mean": 0.6104,
+    "sd": 0.0147,
+    "ci95": [
+     0.5922,
+     0.6287
+    ],
+    "n": 5,
+    "values": [
+     0.6326,
+     0.6054,
+     0.5919,
+     0.6115,
+     0.6106
+    ]
    },
-   "graph_advantage": 0.1238,
    "gnn_auprc": {
-    "mean": 0.5946,
-    "sd": 0.0402
+    "mean": 0.612,
+    "sd": 0.0372,
+    "ci95": [
+     0.5657,
+     0.6582
+    ],
+    "n": 5,
+    "values": [
+     0.64,
+     0.58,
+     0.5637,
+     0.6337,
+     0.6425
+    ]
    },
    "mlp_auprc": {
-    "mean": 0.5228,
-    "sd": 0.0169
+    "mean": 0.5191,
+    "sd": 0.0132,
+    "ci95": [
+     0.5026,
+     0.5355
+    ],
+    "n": 5,
+    "values": [
+     0.5397,
+     0.5059,
+     0.5227,
+     0.5171,
+     0.51
+    ]
    },
-   "gnn_advantage": 0.0718
+   "gnn_advantage": 0.0929,
+   "gnn_advantage_paired": {
+    "mean": 0.0929,
+    "sd": 0.0362,
+    "ci95": [
+     0.048,
+     0.1378
+    ],
+    "n": 5,
+    "values": [
+     0.1003,
+     0.0741,
+     0.041,
+     0.1166,
+     0.1326
+    ]
+   }
   }
  }
 }

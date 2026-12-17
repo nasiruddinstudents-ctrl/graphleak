@@ -20,7 +20,7 @@ def main(argv=None):
         s.add_argument("--drop", default="", help="comma-separated feature columns to remove first, e.g. 19")
     a_ = sub.choices["audit"]
     a_.add_argument("--out", default="graphleak_out")
-    a_.add_argument("--seeds", type=int, default=3)
+    a_.add_argument("--seeds", type=int, default=10, help="number of repeated random splits (default 10)")
     a_.add_argument("--max-nodes", type=int, default=200000)
     a_.add_argument("--only", default="", help="comma-separated checks to run")
     a_.add_argument("--gnn", action="store_true", help="also compare a GNN with an identical MLP in the graph-value check (needs PyTorch)")

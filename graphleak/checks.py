@@ -71,8 +71,23 @@ def _ap(y, p):
 
 
 def _ms(v):
-    v = np.asarray(v, float)
-    return {"mean": round(float(v.mean()), 4), "sd": round(float(v.std(ddof=1)) if len(v) > 1 else 0.0, 4)}
+    """Mean, SD, 95% t-interval and the per-split values (repeated random splits)."""
+    from scipy import stats
+    v = np.asarray(v, float); n = len(v)
+    sd = float(v.std(ddof=1)) if n > 1 else 0.0
+    h = float(stats.t.ppf(0.975, n - 1) * sd / np.sqrt(n)) if n > 1 else 0.0
+    return {"mean": round(float(v.mean()), 4), "sd": round(sd, 4),
+            "ci95": [round(float(v.mean()) - h, 4), round(float(v.mean()) + h, 4)], "n": n,
+            "values": [round(float(x), 4) for x in v]}
+
+
+def _paired(a, b):
+    """Mean of a - b over the same splits, with a 95% t-interval (paired)."""
+    return _ms(np.asarray(a, float) - np.asarray(b, float))
+
+
+def _counts(y, te):
+    return {"test_nodes": int(len(te)), "test_positives": int((y[te] == 1).sum())}
 
 
 def _sample(idx, y, max_nodes, seed):
@@ -120,6 +135,7 @@ def check_label_proxy(d, idx, th, top_k=3, seeds=(0, 1, 2), **_):
     metrics["rf_auprc_without_flagged"] = _ms(without)
     drop = np.mean(with_) - np.mean(without)
     metrics["auprc_drop_without_flagged"] = round(float(drop), 4)
+    metrics["auprc_drop_without_flagged_paired"] = _paired(with_, without)
     # one at a time: a feature whose removal alone costs much carries information no other feature has
     if len(flagged) > 1:
         each = {}
@@ -166,7 +182,8 @@ def check_duplicates(d, idx, th, seeds=(0, 1, 2), **_):
         tr, _, te = _split(idx, y[idx], None, s); r.append(_ap(y[te], _fit_predict(X, y, tr, te, "rf", s)[0]))
         tr, _, te = _split(idx, y[idx], inv, s); g.append(_ap(y[te], _fit_predict(X, y, tr, te, "rf", s)[0]))
     gap = float(np.mean(r) - np.mean(g))
-    metrics.update(rf_auprc_random=_ms(r), rf_auprc_duplicates_grouped=_ms(g), auprc_gap=round(gap, 4))
+    metrics.update(rf_auprc_random=_ms(r), rf_auprc_duplicates_grouped=_ms(g), auprc_gap=round(gap, 4),
+                   auprc_gap_paired=_paired(r, g))
     flag = gap >= th["duplicate_auprc_gap"]
     return _res("duplicates", "FLAG" if flag else "OK",
                 f"{dup.mean():.1%} of labelled nodes share a feature vector; random split inflates AUPRC by {gap:+.3f}",
@@ -188,6 +205,7 @@ def check_temporal(d, idx, th, seeds=(0, 1, 2), **_):
         t.append(_ap(y[tte], _fit_predict(X, y, ttr, tte, "rf", s)[0]))
     gap = float(np.mean(r) - np.mean(t))
     metrics = {"rf_auprc_random": _ms(r), "rf_auprc_temporal": _ms(t), "auprc_gap": round(gap, 4),
+               "auprc_gap_paired": _paired(r, t), "temporal_split": _counts(y, tte),
                "temporal_test_prevalence": round(float((y[tte] == 1).mean()), 4),
                "random_test_prevalence": round(float((y[idx] == 1).mean()), 4)}
     return _res("temporal", "FLAG" if gap >= th["temporal_auprc_gap"] else "OK",
@@ -218,7 +236,8 @@ def check_entity_overlap(d, idx, th, seeds=(0, 1, 2), **_):
     metrics = {"share_test_nodes_with_entity_in_train": round(float(np.mean(shared)), 4),
                "entities": int(len(lab)), "entities_with_several_nodes": len(multi),
                "mean_label_purity_of_entities": round(purity, 4),
-               "rf_auprc_random": _ms(r), "rf_auprc_entity_disjoint": _ms(g), "auprc_gap": round(gap, 4)}
+               "rf_auprc_random": _ms(r), "rf_auprc_entity_disjoint": _ms(g), "auprc_gap": round(gap, 4),
+               "auprc_gap_paired": _paired(r, g)}
     return _res("entity_overlap", "FLAG" if gap >= th["entity_auprc_gap"] else "OK",
                 f"{np.mean(shared):.1%} of test nodes share an entity with training; random split inflates AUPRC by {gap:+.3f}",
                 metrics)
@@ -245,8 +264,11 @@ def check_test_selection(d, idx, th, seeds=(0, 1, 2), **_):
         gap_f1.append(max(f1t) - f1t[int(np.argmax(f1v))])
     metrics = {"auprc_gain_from_choosing_model_on_test": _ms(gap_ap),
                "macro_f1_gain_from_choosing_threshold_on_test": _ms(gap_f1), "grid_size": len(grid)}
-    worst = max(np.mean(gap_ap), np.mean(gap_f1))
-    return _res("test_selection", "FLAG" if worst >= th["selection_gap"] else "OK",
+    # flag only when the gain is reliably above the threshold: lower 95% bound over splits
+    lo = max(metrics["auprc_gain_from_choosing_model_on_test"]["ci95"][0],
+             metrics["macro_f1_gain_from_choosing_threshold_on_test"]["ci95"][0])
+    metrics["flag_rule"] = "lower 95% bound of the larger gain >= selection_gap"
+    return _res("test_selection", "FLAG" if lo >= th["selection_gap"] else "OK",
                 f"choosing on the test set would add {np.mean(gap_ap):+.3f} AUPRC and {np.mean(gap_f1):+.3f} macro-F1",
                 metrics,
                 "This measures how much a paper could gain by picking hyperparameters, epochs or thresholds on "
@@ -254,9 +276,27 @@ def check_test_selection(d, idx, th, seeds=(0, 1, 2), **_):
 
 
 # ---------------------------------------------------------------- 6. graph value (diagnostic)
+def _topology(d):
+    """Label-free structural features: log degree, mean and max log neighbour degree."""
+    A = d.adjacency()
+    deg = np.asarray(A.sum(1)).ravel().astype(np.float32)
+    ld = np.log1p(deg)
+    nd = np.asarray(A @ ld).ravel() / np.maximum(deg, 1)
+    mx = np.zeros_like(ld)
+    Ac = A.tocsr()
+    for i in range(Ac.shape[0]):
+        row = Ac.indices[Ac.indptr[i]:Ac.indptr[i + 1]]
+        if len(row):
+            mx[i] = ld[row].max()
+    return np.vstack([ld, nd, mx]).T.astype(np.float32)
+
+
 def check_graph_value(d, idx, th, seeds=(0, 1, 2), drop=None, strict=None, gnn=False, **_):
+    """Same nodes, same splits, same model family and budget; only the information given changes:
+    own features, topology only, neighbour features only, own + neighbour, own + neighbour + topology."""
     X, y = d.X, d.y
     NB = d.neighbour_mean()
+    TOP = _topology(d)
     A = None
     if gnn:
         from . import gnn as G
@@ -264,36 +304,46 @@ def check_graph_value(d, idx, th, seeds=(0, 1, 2), drop=None, strict=None, gnn=F
     sets = {"as released": list(range(X.shape[1]))}
     if drop:
         sets["flagged unique features removed"] = [j for j in range(X.shape[1]) if j not in set(drop)]
-    splits = ["random"] + ([strict] if strict else [])
+    split_names = ["random"] + ([strict] if strict else [])
     out = {}
-    for sp_name in splits:
+    for sp_name in split_names:
         out[sp_name] = {}
+        splits = []
+        for s in seeds:
+            if sp_name == "temporal":
+                splits.append(_temporal_split(idx, d.time))
+            else:
+                grp = d.group[idx] if sp_name == "entity" else None
+                splits.append(_split(idx, y[idx], grp, s))
+        topo = [_ap(y[te], _fit_predict(TOP, y, tr, te, "rf", s)[0]) for (tr, va, te), s in zip(splits, seeds)]
         for label, cols in sets.items():
-            F = X[:, cols]; G = np.hstack([F, NB[:, cols]])
-            plain, graph, split_sets = [], [], []
-            for s in seeds:
-                if sp_name == "temporal":
-                    tr, va, te = _temporal_split(idx, d.time)
-                else:
-                    grp = d.group[idx] if sp_name == "entity" else None
-                    tr, va, te = _split(idx, y[idx], grp, s)
-                split_sets.append((tr, va, te))
-                plain.append(_ap(y[te], _fit_predict(F, y, tr, te, "rf", s)[0]))
-                graph.append(_ap(y[te], _fit_predict(G, y, tr, te, "rf", s)[0]))
-            res = {"rf_auprc": _ms(plain), "rf_graph_auprc": _ms(graph),
-                   "graph_advantage": round(float(np.mean(graph) - np.mean(plain)), 4)}
+            F = X[:, cols]; N = NB[:, cols]
+            variants = {"own_features": F, "neighbour_features_only": N,
+                        "own_plus_neighbour": np.hstack([F, N]), "own_plus_neighbour_plus_topology": np.hstack([F, N, TOP])}
+            sc = {k: [_ap(y[te], _fit_predict(M, y, tr, te, "rf", s)[0]) for (tr, va, te), s in zip(splits, seeds)]
+                  for k, M in variants.items()}
+            sc["topology_only"] = topo
+            res = {k: _ms(v) for k, v in sc.items()}
+            res["graph_advantage"] = round(float(np.mean(sc["own_plus_neighbour"]) - np.mean(sc["own_features"])), 4)
+            res["graph_advantage_paired"] = _paired(sc["own_plus_neighbour"], sc["own_features"])
+            res["split_sizes"] = _counts(y, splits[0][2])
+            # backwards-compatible names
+            res["rf_auprc"] = res["own_features"]; res["rf_graph_auprc"] = res["own_plus_neighbour"]
             if gnn:
                 from . import gnn as GN
-                g, m = GN.graph_advantage(d, cols, split_sets, seeds, A=A)
+                g, m = GN.graph_advantage(d, cols, splits, seeds, A=A)
                 res.update(gnn_auprc=_ms(g), mlp_auprc=_ms(m),
-                           gnn_advantage=round(float(np.mean(g) - np.mean(m)), 4))
+                           gnn_advantage=round(float(np.mean(g) - np.mean(m)), 4),
+                           gnn_advantage_paired=_paired(g, m))
             out[sp_name][label] = res
     parts = []
-    for sp_name in splits:
+    for sp_name in split_names:
         r = out[sp_name]
-        txt = f"{r['as released']['graph_advantage']:+.3f} ({sp_name} split"
+        ci = r["as released"]["graph_advantage_paired"]["ci95"]
+        txt = f"{r['as released']['graph_advantage']:+.3f} [{ci[0]:+.3f}, {ci[1]:+.3f}] ({sp_name} split"
         if "flagged unique features removed" in r:
-            txt += f"; {r['flagged unique features removed']['graph_advantage']:+.3f} with flagged unique features removed"
+            c2 = r["flagged unique features removed"]["graph_advantage_paired"]["ci95"]
+            txt += f"; {r['flagged unique features removed']['graph_advantage']:+.3f} [{c2[0]:+.3f}, {c2[1]:+.3f}] with flagged unique features removed"
         txt += ")"
         if gnn:
             txt += f" [GNN vs MLP: {r['as released']['gnn_advantage']:+.3f}"
@@ -301,11 +351,11 @@ def check_graph_value(d, idx, th, seeds=(0, 1, 2), drop=None, strict=None, gnn=F
                 txt += f" -> {r['flagged unique features removed']['gnn_advantage']:+.3f}"
             txt += "]"
         parts.append(txt)
-    return _res("graph_value", "INFO", "neighbour features add " + ", ".join(parts) + " AUPRC", out,
-                "RF-Graph = random forest on own features plus the mean of neighbours' features (all nodes, "
-                "as in GADBench). With --gnn, a 2-layer GraphSAGE-style GNN is compared with an identical MLP "
-                "(same width, training and early stopping). A diagnostic, not a leak test: it shows whether conclusions about graph "
-                "structure change once leaks are removed or the split is made realistic.")
+    return _res("graph_value", "INFO", "neighbour features add " + ", ".join(parts) + " AUPRC (95% CI over splits)", out,
+                "All variants use the same labelled nodes, the same splits and the same random-forest settings; only the "
+                "information given changes. Neighbour means and topology are computed over the whole graph (transductive: "
+                "test nodes' features and edges are visible, their labels are not), as in GADBench. With --gnn, a 2-layer "
+                "GraphSAGE-style GNN is compared with an identical MLP. A diagnostic, not a leak test.")
 
 
 ALL_CHECKS = [check_label_proxy, check_duplicates, check_temporal, check_entity_overlap,
