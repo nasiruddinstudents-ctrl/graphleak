@@ -1,3 +1,7 @@
+## 0.4.5 (2026-12-17)
+
+- benchmarks/cluster_residual.py: residual train-test transaction links in cluster-held-out Elliptic++ wallet splits, with linked/unlinked subgroup scores.
+
 ## 0.4.4 (2026-12-17)
 
 - benchmarks/cluster_split.py: random, temporal and cluster-held-out evaluation of Elliptic++ wallets (with an unrestricted-training control).
