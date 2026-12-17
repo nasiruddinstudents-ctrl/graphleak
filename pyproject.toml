@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "graphleak"
-version = "0.4.3"
+version = "0.4.4"
 description = "Leakage audit for node-level graph fraud and anomaly detection benchmarks"
 readme = "README.md"
 requires-python = ">=3.10"
