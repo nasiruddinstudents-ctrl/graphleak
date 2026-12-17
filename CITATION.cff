@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use graphleak, please cite it as below."
 title: "graphleak: a leakage audit for graph fraud and anomaly detection benchmarks"
-version: 0.3.0
+version: 0.3.1
 date-released: 2026-12-16
 license: MIT
 repository-code: "https://github.com/nasiruddinstudents-ctrl/graphleak"
