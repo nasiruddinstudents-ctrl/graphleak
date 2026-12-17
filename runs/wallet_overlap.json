@@ -1,0 +1,167 @@
+{
+ "settings": {
+  "folder": "/Users/sauban/Desktop/My Recent Submission 2026/Elliptic SCAFDS/EllipticPP/Elliptic++ Dataset",
+  "seeds": 10,
+  "cap": 100000,
+  "out": "runs/wallet_overlap.json",
+  "windows": "35-42,43-49",
+  "test_frac": 0.5
+ },
+ "features": [
+  "num_txs_as_sender",
+  "num_txs_as receiver",
+  "first_block_appeared_in",
+  "lifetime_in_blocks",
+  "first_sent_block",
+  "first_received_block",
+  "btc_transacted_total",
+  "btc_transacted_min",
+  "btc_transacted_max",
+  "btc_transacted_mean",
+  "btc_transacted_median",
+  "btc_sent_total",
+  "btc_sent_min",
+  "btc_sent_max",
+  "btc_sent_mean",
+  "btc_sent_median",
+  "btc_received_total",
+  "btc_received_min",
+  "btc_received_max",
+  "btc_received_mean",
+  "btc_received_median",
+  "fees_total",
+  "fees_min",
+  "fees_max",
+  "fees_mean",
+  "fees_median",
+  "fees_as_share_total",
+  "fees_as_share_min",
+  "fees_as_share_max",
+  "fees_as_share_mean",
+  "fees_as_share_median",
+  "blocks_btwn_txs_total",
+  "blocks_btwn_txs_min",
+  "blocks_btwn_txs_max",
+  "blocks_btwn_txs_mean",
+  "blocks_btwn_txs_median",
+  "blocks_btwn_input_txs_total",
+  "blocks_btwn_input_txs_min",
+  "blocks_btwn_input_txs_max",
+  "blocks_btwn_input_txs_mean",
+  "blocks_btwn_input_txs_median",
+  "blocks_btwn_output_txs_total",
+  "blocks_btwn_output_txs_min",
+  "blocks_btwn_output_txs_max",
+  "blocks_btwn_output_txs_mean",
+  "blocks_btwn_output_txs_median",
+  "num_addr_transacted_multiple",
+  "transacted_w_address_total",
+  "transacted_w_address_min",
+  "transacted_w_address_max",
+  "transacted_w_address_mean",
+  "transacted_w_address_median"
+ ],
+ "window_35_42": {
+  "base_rate": 0.05855741586335193,
+  "n_train": 100000,
+  "random": [
+   0.8679159857542942,
+   0.8634774640885512,
+   0.8723545074200372
+  ],
+  "no_overlap": [
+   0.648053033573291,
+   0.6216614189983961,
+   0.6744446481481859
+  ],
+  "temporal": [
+   0.5532961944878076,
+   0.5341131329928325,
+   0.5724792559827828
+  ],
+  "overlap_leakage": [
+   0.21986295218100324,
+   0.1947735069642624,
+   0.24495239739774408
+  ],
+  "era": [
+   0.09475683908548331,
+   0.055860833758378046,
+   0.13365284441258857
+  ],
+  "control": [
+   0.8667282109481084,
+   0.8611380924473175,
+   0.8723183294488992
+  ],
+  "control_cost": [
+   0.001187774806185804,
+   -0.0019295480368332369,
+   0.004305097649204845
+  ],
+  "illicit_share": {
+   "random": 0.05481699999999999,
+   "no_overlap": 0.05481699999999999,
+   "temporal": 0.05481699999999999,
+   "control": 0.05481699999999999
+  },
+  "shared_illicit_tx": {
+   "random": 0.31277975246415146,
+   "no_overlap": 0.0,
+   "temporal": 0.004887813779928288,
+   "control": 0.30808955939097205
+  }
+ },
+ "window_43_49": {
+  "base_rate": 0.04693556603982546,
+  "n_train": 100000,
+  "random": [
+   0.8621701114479645,
+   0.8581356450923743,
+   0.8662045778035548
+  ],
+  "no_overlap": [
+   0.17286366058222977,
+   0.16234083571748922,
+   0.1833864854469703
+  ],
+  "temporal": [
+   0.119961048995804,
+   0.11334525181022014,
+   0.12657684618138784
+  ],
+  "overlap_leakage": [
+   0.6893064508657347,
+   0.6794425747082613,
+   0.6991703270232081
+  ],
+  "era": [
+   0.0529026115864258,
+   0.04231949148824565,
+   0.06348573168460594
+  ],
+  "control": [
+   0.8614079437302028,
+   0.8560156798342962,
+   0.8668002076261094
+  ],
+  "control_cost": [
+   0.0007621677177617747,
+   -0.005777521341632266,
+   0.007301856777155815
+  ],
+  "illicit_share": {
+   "random": 0.05436300000000001,
+   "no_overlap": 0.05436300000000001,
+   "temporal": 0.05436300000000001,
+   "control": 0.05436300000000001
+  },
+  "shared_illicit_tx": {
+   "random": 0.43367179892792757,
+   "no_overlap": 0.0,
+   "temporal": 0.01142847960167195,
+   "control": 0.43941732235729736
+  }
+ },
+ "seconds": 193.3
+}

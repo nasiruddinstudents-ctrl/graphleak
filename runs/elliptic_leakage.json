@@ -1,0 +1,536 @@
+{
+ "settings": {
+  "folder": "/Users/sauban/Desktop/My Recent Submission 2026/Elliptic SCAFDS/EllipticPP/Elliptic++ Dataset",
+  "seeds": 10,
+  "train_max": 34,
+  "test_min": 35,
+  "test_max": 42,
+  "max_wallets": 150000,
+  "only": "ABC",
+  "inspect": false,
+  "out": "runs/elliptic_leakage.json"
+ },
+ "A1_features": [
+  {
+   "feature": "num_txs_as_sender",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.059,
+   "rho_first": -0.09,
+   "rho_nsteps": 0.234,
+   "future_dependent": false
+  },
+  {
+   "feature": "num_txs_as receiver",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.078,
+   "rho_first": -0.234,
+   "rho_nsteps": 0.666,
+   "future_dependent": false
+  },
+  {
+   "feature": "first_block_appeared_in",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.693,
+   "rho_first": 0.999,
+   "rho_nsteps": -0.27,
+   "future_dependent": false
+  },
+  {
+   "feature": "last_block_appeared_in",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.999,
+   "rho_first": 0.691,
+   "rho_nsteps": 0.184,
+   "future_dependent": true
+  },
+  {
+   "feature": "lifetime_in_blocks",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.241,
+   "rho_first": -0.409,
+   "rho_nsteps": 0.56,
+   "future_dependent": false
+  },
+  {
+   "feature": "total_txs",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.084,
+   "rho_first": -0.252,
+   "rho_nsteps": 0.725,
+   "future_dependent": true
+  },
+  {
+   "feature": "first_sent_block",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.206,
+   "rho_first": 0.132,
+   "rho_nsteps": 0.129,
+   "future_dependent": false
+  },
+  {
+   "feature": "first_received_block",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.653,
+   "rho_first": 0.918,
+   "rho_nsteps": -0.233,
+   "future_dependent": false
+  },
+  {
+   "feature": "num_timesteps_appeared_in",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.184,
+   "rho_first": -0.271,
+   "rho_nsteps": 1.0,
+   "future_dependent": true
+  },
+  {
+   "feature": "btc_transacted_total",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.26,
+   "rho_first": 0.065,
+   "rho_nsteps": 0.198,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_transacted_min",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.287,
+   "rho_first": 0.238,
+   "rho_nsteps": -0.057,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_transacted_max",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.248,
+   "rho_first": 0.074,
+   "rho_nsteps": 0.145,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_transacted_mean",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.259,
+   "rho_first": 0.113,
+   "rho_nsteps": 0.089,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_transacted_median",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.269,
+   "rho_first": 0.15,
+   "rho_nsteps": 0.025,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_sent_total",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.076,
+   "rho_first": -0.062,
+   "rho_nsteps": 0.193,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_sent_min",
+   "constant_within_wallet": 1.0,
+   "rho_last": -0.01,
+   "rho_first": 0.025,
+   "rho_nsteps": -0.074,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_sent_max",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.077,
+   "rho_first": -0.058,
+   "rho_nsteps": 0.186,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_sent_mean",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.075,
+   "rho_first": -0.05,
+   "rho_nsteps": 0.169,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_sent_median",
+   "constant_within_wallet": 1.0,
+   "rho_last": -0.015,
+   "rho_first": 0.025,
+   "rho_nsteps": -0.085,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_received_total",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.268,
+   "rho_first": 0.068,
+   "rho_nsteps": 0.213,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_received_min",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.085,
+   "rho_first": 0.163,
+   "rho_nsteps": -0.188,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_received_max",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.257,
+   "rho_first": 0.074,
+   "rho_nsteps": 0.167,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_received_mean",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.266,
+   "rho_first": 0.116,
+   "rho_nsteps": 0.104,
+   "future_dependent": false
+  },
+  {
+   "feature": "btc_received_median",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.266,
+   "rho_first": 0.176,
+   "rho_nsteps": -0.011,
+   "future_dependent": false
+  },
+  {
+   "feature": "fees_total",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.389,
+   "rho_first": 0.419,
+   "rho_nsteps": 0.135,
+   "future_dependent": false
+  },
+  {
+   "feature": "fees_min",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.236,
+   "rho_first": 0.518,
+   "rho_nsteps": -0.268,
+   "future_dependent": false
+  },
+  {
+   "feature": "fees_max",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.382,
+   "rho_first": 0.423,
+   "rho_nsteps": 0.071,
+   "future_dependent": false
+  },
+  {
+   "feature": "fees_mean",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.37,
+   "rho_first": 0.493,
+   "rho_nsteps": -0.047,
+   "future_dependent": false
+  },
+  {
+   "feature": "fees_median",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.305,
+   "rho_first": 0.516,
+   "rho_nsteps": -0.181,
+   "future_dependent": false
+  },
+  {
+   "feature": "fees_as_share_total",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.27,
+   "rho_first": 0.24,
+   "rho_nsteps": 0.133,
+   "future_dependent": false
+  },
+  {
+   "feature": "fees_as_share_min",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.151,
+   "rho_first": 0.409,
+   "rho_nsteps": -0.29,
+   "future_dependent": false
+  },
+  {
+   "feature": "fees_as_share_max",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.277,
+   "rho_first": 0.253,
+   "rho_nsteps": 0.095,
+   "future_dependent": false
+  },
+  {
+   "feature": "fees_as_share_mean",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.273,
+   "rho_first": 0.302,
+   "rho_nsteps": 0.007,
+   "future_dependent": false
+  },
+  {
+   "feature": "fees_as_share_median",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.195,
+   "rho_first": 0.371,
+   "rho_nsteps": -0.211,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_txs_total",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.241,
+   "rho_first": -0.409,
+   "rho_nsteps": 0.56,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_txs_min",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.031,
+   "rho_first": 0.021,
+   "rho_nsteps": -0.314,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_txs_max",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.222,
+   "rho_first": -0.363,
+   "rho_nsteps": 0.349,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_txs_mean",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.174,
+   "rho_first": -0.256,
+   "rho_nsteps": 0.086,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_txs_median",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.134,
+   "rho_first": -0.172,
+   "rho_nsteps": -0.015,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_input_txs_total",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.029,
+   "rho_first": -0.149,
+   "rho_nsteps": 0.276,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_input_txs_min",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.02,
+   "rho_first": -0.122,
+   "rho_nsteps": 0.214,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_input_txs_max",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.028,
+   "rho_first": -0.148,
+   "rho_nsteps": 0.27,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_input_txs_mean",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.025,
+   "rho_first": -0.144,
+   "rho_nsteps": 0.262,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_input_txs_median",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.025,
+   "rho_first": -0.138,
+   "rho_nsteps": 0.251,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_output_txs_total",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.188,
+   "rho_first": -0.353,
+   "rho_nsteps": 0.53,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_output_txs_min",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.06,
+   "rho_first": -0.116,
+   "rho_nsteps": -0.061,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_output_txs_max",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.174,
+   "rho_first": -0.32,
+   "rho_nsteps": 0.391,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_output_txs_mean",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.141,
+   "rho_first": -0.267,
+   "rho_nsteps": 0.224,
+   "future_dependent": false
+  },
+  {
+   "feature": "blocks_btwn_output_txs_median",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.125,
+   "rho_first": -0.239,
+   "rho_nsteps": 0.185,
+   "future_dependent": false
+  },
+  {
+   "feature": "num_addr_transacted_multiple",
+   "constant_within_wallet": 1.0,
+   "rho_last": -0.003,
+   "rho_first": -0.252,
+   "rho_nsteps": 0.345,
+   "future_dependent": false
+  },
+  {
+   "feature": "transacted_w_address_total",
+   "constant_within_wallet": 1.0,
+   "rho_last": -0.006,
+   "rho_first": -0.136,
+   "rho_nsteps": 0.367,
+   "future_dependent": false
+  },
+  {
+   "feature": "transacted_w_address_min",
+   "constant_within_wallet": 1.0,
+   "rho_last": -0.004,
+   "rho_first": -0.112,
+   "rho_nsteps": 0.043,
+   "future_dependent": false
+  },
+  {
+   "feature": "transacted_w_address_max",
+   "constant_within_wallet": 1.0,
+   "rho_last": 0.011,
+   "rho_first": -0.268,
+   "rho_nsteps": 0.379,
+   "future_dependent": false
+  },
+  {
+   "feature": "transacted_w_address_mean",
+   "constant_within_wallet": 1.0,
+   "rho_last": -0.003,
+   "rho_first": -0.264,
+   "rho_nsteps": 0.336,
+   "future_dependent": false
+  },
+  {
+   "feature": "transacted_w_address_median",
+   "constant_within_wallet": 1.0,
+   "rho_last": -0.006,
+   "rho_first": -0.136,
+   "rho_nsteps": 0.092,
+   "future_dependent": false
+  }
+ ],
+ "A1_future_features": [
+  "last_block_appeared_in",
+  "total_txs",
+  "num_timesteps_appeared_in"
+ ],
+ "A2": {
+  "all": [
+   0.5582949857296404,
+   0.5455569489852314,
+   0.5710330224740494
+  ],
+  "without_future": [
+   0.5432584086854979,
+   0.5273639368325432,
+   0.5591528805384526
+  ],
+  "gap": [
+   0.015036577044142652,
+   -0.00017314443953025602,
+   0.03024629852781556
+  ],
+  "n_test": 47304,
+  "n_test_illicit": 2770
+ },
+ "A3": {
+  "asof": [
+   0.2297733159781325,
+   0.22922778196734528,
+   0.23031884998891972
+  ],
+  "lifetime": [
+   0.2400738124685387,
+   0.23929812305595285,
+   0.24084950188112456
+  ],
+  "future_gain": [
+   0.010300496490406128,
+   0.00959295054077596,
+   0.011008042440036296
+  ],
+  "base_rate": 0.05855741586335193
+ },
+ "B1": {
+  "p_illicit_given_touch": 1.0,
+  "p_illicit_given_none": 0.0,
+  "auroc_touch": 1.0,
+  "share_illicit_touching": 1.0
+ },
+ "B2": {
+  "random": [
+   0.4186835251058281,
+   0.4032302540237783,
+   0.4341367961878779
+  ],
+  "random_share": 0.9087276550998948,
+  "temporal": 0.15741669427125507,
+  "temporal_share": 0.28231046931407944,
+  "base_rate_temporal": 0.05855741586335193,
+  "base_rate_random": 0.053762144154601024
+ },
+ "C": {
+  "random": [
+   0.9832456695926602,
+   0.9829831642541986,
+   0.9835081749311219
+  ],
+  "grouped": [
+   0.9754182774690031,
+   0.9750001989931136,
+   0.9758363559448926
+  ],
+  "gap": [
+   0.007827392123657096,
+   0.007397817672139487,
+   0.008256966575174704
+  ],
+  "n_components": 42,
+  "largest": 2154,
+  "n_groups": 42
+ },
+ "seconds": 191.4
+}

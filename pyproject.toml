@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "graphleak"
-version = "0.4.0"
+version = "0.4.3"
 description = "Leakage audit for node-level graph fraud and anomaly detection benchmarks"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "Mohammad Nasir Uddin"}]
 dependencies = ["numpy", "scipy", "scikit-learn", "pandas"]

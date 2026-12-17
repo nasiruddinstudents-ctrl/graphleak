@@ -1,0 +1,178 @@
+{
+ "label_semantics": {
+  "illicit and licit": {
+   "illicit wallet": 2852,
+   "licit wallet": 0,
+   "unknown wallet": 0
+  },
+  "illicit only": {
+   "illicit wallet": 11414,
+   "licit wallet": 0,
+   "unknown wallet": 0
+  },
+  "licit only": {
+   "illicit wallet": 0,
+   "licit wallet": 251088,
+   "unknown wallet": 79924
+  },
+  "unknown-label transactions only": {
+   "illicit wallet": 0,
+   "licit wallet": 0,
+   "unknown wallet": 477664
+  }
+ },
+ "balance": {
+  "official": {
+   "n": 185747,
+   "illicit_share": 0.061249979811248634,
+   "mean_first_step": 23.613161989157295,
+   "median_degree": 1.0,
+   "smd_time": 0.0,
+   "smd_degree": 0.0,
+   "smd_features_mean": 0.0,
+   "smd_features_max": 0.0,
+   "share_sharing": 0.8618927896547455
+  },
+  "no_overlap": {
+   "n": 25653,
+   "illicit_share": 0.10778466456164972,
+   "mean_first_step": 24.45405995400148,
+   "median_degree": 1.0,
+   "smd_time": 0.05271873422552541,
+   "smd_degree": -0.1898588107553304,
+   "smd_features_mean": 0.1509981121147314,
+   "smd_features_max": 0.6260070628281964,
+   "share_sharing": 0.0
+  },
+  "random_control": {
+   "n": 25653,
+   "illicit_share": 0.10778466456164972,
+   "mean_first_step": 23.940942579815225,
+   "median_degree": 1.0,
+   "smd_time": 0.02032294548463978,
+   "smd_degree": 0.03760245923956918,
+   "smd_features_mean": 0.008153427146356846,
+   "smd_features_max": 0.03900192016846811,
+   "share_sharing": 0.8551826297119245
+  },
+  "matched_control": {
+   "n": 25653,
+   "illicit_share": 0.10778466456164972,
+   "mean_first_step": 24.45405995400148,
+   "median_degree": 1.0,
+   "smd_time": 0.05271873422552541,
+   "smd_degree": -0.18864012076478975,
+   "smd_features_mean": 0.06724938721783968,
+   "smd_features_max": 0.18150790387674207,
+   "share_sharing": 0.7925388843410127
+  },
+  "removed_sharing_wallets": {
+   "n": 160094,
+   "illicit_share": 0.05379339637962697,
+   "mean_first_step": 23.478418928879282,
+   "median_degree": 1.0,
+   "smd_time": -0.008311093069546301,
+   "smd_degree": 0.02605852116099899,
+   "smd_features_mean": 0.01889032093906445,
+   "smd_features_max": 0.06915273103333038,
+   "share_sharing": 1.0
+  }
+ },
+ "results": {
+  "official": {
+   "auprc": [
+    0.8930220801893718,
+    0.8920701914684707,
+    0.8939739689102729
+   ],
+   "f1": [
+    0.8394929855402242,
+    0.8384441949788726,
+    0.8405417761015759
+   ],
+   "auprc_exposed": [
+    0.8982824787268291,
+    0.8972303048751378,
+    0.8993346525785204
+   ],
+   "auprc_unexposed": [
+    0.8662232044442257,
+    0.8566254645423907,
+    0.8758209443460607
+   ]
+  },
+  "no_overlap": {
+   "auprc": [
+    0.406796360722506,
+    0.4020951232073603,
+    0.41149759823765175
+   ],
+   "f1": [
+    0.4278772201093279,
+    0.42348031914335016,
+    0.4322741210753056
+   ],
+   "auprc_exposed": [
+    0.42495354322661205,
+    0.4199264988005771,
+    0.429980587652647
+   ],
+   "auprc_unexposed": [
+    0.3385971348194639,
+    0.33059233579844755,
+    0.34660193384048027
+   ]
+  },
+  "random_control": {
+   "auprc": [
+    0.8392807666709773,
+    0.835909340401668,
+    0.8426521929402866
+   ],
+   "f1": [
+    0.7830296452661607,
+    0.7799312844859707,
+    0.7861280060463507
+   ],
+   "auprc_exposed": [
+    0.8490081873184192,
+    0.8467865444211164,
+    0.851229830215722
+   ],
+   "auprc_unexposed": [
+    0.7056273337593084,
+    0.6648233158319442,
+    0.7464313516866726
+   ]
+  },
+  "matched_control": {
+   "auprc": [
+    0.7835702274407446,
+    0.7798017186931422,
+    0.7873387361883469
+   ],
+   "f1": [
+    0.7317957355626923,
+    0.7276948630254675,
+    0.7358966080999171
+   ],
+   "auprc_exposed": [
+    0.7922323532231197,
+    0.7893386732010835,
+    0.7951260332451558
+   ],
+   "auprc_unexposed": [
+    0.7275548567866454,
+    0.7019591828336132,
+    0.7531505307396776
+   ]
+  }
+ },
+ "subgroups": {
+  "exposed_n": 71699,
+  "exposed_base": 0.037490062622909666,
+  "unexposed_n": 7908,
+  "unexposed_base": 0.02541729893778452
+ },
+ "seconds": 467.2
+}
