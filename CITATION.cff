@@ -4,6 +4,7 @@ title: "graphleak: a leakage audit for graph fraud and anomaly detection benchma
 version: 0.3.1
 date-released: 2026-12-16
 license: MIT
+doi: 10.5281/zenodo.25312878
 repository-code: "https://github.com/nasiruddinstudents-ctrl/graphleak"
 authors:
   - family-names: Uddin

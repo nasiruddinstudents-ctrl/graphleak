@@ -1,5 +1,8 @@
 # graphleak
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25312878.svg)](https://doi.org/10.5281/zenodo.25312878)
+
+
 A leakage audit for node-level graph fraud and anomaly detection benchmarks.
 One command runs five leakage checks and one diagnostic on any dataset, and writes a Markdown report and a JSON file.
 
@@ -60,7 +63,7 @@ cd tests && python -m pytest -q
 
 ## Citing
 
-See `CITATION.cff`. A DOI is issued through Zenodo on each GitHub release.
+See `CITATION.cff`. DOI: https://doi.org/10.5281/zenodo.25312878. A DOI is issued through Zenodo on each GitHub release.
 
 ## License
 
